@@ -11,7 +11,7 @@
 <main id="main" class="doc">
 <h1>Política de Privacidade — Volto Bem</h1>
 <p class="warn"><strong>Rascunho sujeito a revisão jurídica.</strong> Este texto ainda não é a versão final da política. Os itens entre colchetes serão preenchidos pelo controlador antes da publicação.</p>
-<p><strong>Versão:</strong> [NÚMERO] · <strong>Última atualização:</strong> [DATA]</p>
+<p><strong>Versão:</strong> 1.0 (rascunho) · <strong>Última atualização:</strong> 22/12/2026</p>
 <p>Esta política explica como o aplicativo <strong>Volto Bem</strong> ("Volto Bem", "nós") trata dados pessoais, nos termos da Lei Geral de Proteção de Dados Pessoais (Lei 13.709/2018, "LGPD") e do Marco Civil da Internet (Lei 12.965/2014).</p>
 <h2>1. Quem é o controlador e como falar conosco</h2>
 <ul>
@@ -61,7 +61,7 @@
 <h3>4.3 Dados técnicos</h3>
 <ul>
 <li><strong>Endereço IP:</strong> usado na hora, em memória, para limitar abusos (excesso de tentativas, criação em massa de contas ou convites). Para isso guardamos <strong>só uma assinatura (HMAC) do prefixo de rede</strong>, nunca o IP, por até <strong>48 horas</strong>. Os registros de aplicação do nosso servidor guardam método, caminho, código de resposta e duração, <strong>sem IP, sem corpo das requisições e sem tokens</strong>.</li>
-<li><strong>Registros do provedor de hospedagem:</strong> o provedor de nuvem pode registrar IP e user-agent de cada requisição nos registros dele. Prazo: [PRAZO CONFIGURADO NO PROVEDOR, padrão proposto 30 dias] (veja §7, "Registros de acesso").</li>
+<li><strong>Registros da Cloudflare:</strong> a empresa que entrega as conexões ao nosso servidor (item 6) registra IP e navegador de cada acesso, pelo prazo da política de privacidade dela.</li>
 </ul>
 <h3>4.4 Dados que ficam só no seu aparelho</h3>
 <p>O app guarda no aparelho as sessões em andamento, a fila de comandos ainda não enviados e as credenciais (cifradas). Esses dados <strong>não entram</strong> no backup do Google nem na transferência entre aparelhos, e são apagados quando você desinstala o app.</p>
@@ -82,11 +82,10 @@
 <ul>
 <li><strong>Seus contatos de confiança, durante um alerta:</strong> seu nome de exibição (ou "Uma pessoa que usa o app Volto Bem", se você não informou), o motivo e o horário do alerta e o tipo de sessão (que você pode ocultar com "mensagens discretas"). Na página protegida do alerta, e só se você ligou o compartilhamento para a sessão <strong>e</strong> para aquele contato, também aparecem a última localização, o destino, a observação e, se ativado, a bateria. Os <strong>e-mails nunca trazem</strong> localização, destino ou observação. O link do alerta para de funcionar <strong>2 horas</strong> depois que a sessão termina. <strong>E-mails já entregues ficam na caixa do contato e não conseguimos apagá-los.</strong></li>
 <li><strong>Outros contatos:</strong> quando um contato responde, você e os demais contatos daquele alerta podem ver que alguém já está acompanhando.</li>
-<li><strong>Operadores que tratam dados em nosso nome</strong>, com contrato que os obriga a proteger os dados:<ul>
-<li>hospedagem do servidor: [PROVEDOR], [PAÍS/REGIÃO];</li>
-<li>banco de dados gerenciado: [PROVEDOR], [PAÍS/REGIÃO];</li>
-<li>envio de e-mail: [PROVEDOR], [PAÍS/REGIÃO];</li>
-<li>[DNS/CDN, se houver].</li>
+<li><strong>Onde ficam os dados:</strong> servidor e banco de dados: equipamento próprio do controlador, no Brasil (não há provedor de hospedagem nesta fase de testes).</li>
+<li><strong>Empresas que tratam dados em nosso nome</strong> (operadores), segundo os termos de proteção de dados de cada uma:<ul>
+<li><strong>Cloudflare, Inc.</strong> (EUA, rede mundial): recebe as conexões do app e das páginas e as entrega ao nosso servidor. Para isso, os dados passam por ela, que tecnicamente pode lê-los em trânsito, e ela registra dados técnicos de cada acesso, como IP e navegador. Também encaminha as mensagens enviadas ao nosso endereço de contato no domínio;</li>
+<li><strong>Resend</strong> (EUA): envia os e-mails. Recebe o endereço, o nome e o texto de cada mensagem (convites, alertas, avisos e códigos), nunca a localização, o destino ou a observação. O envio sai de São Paulo, mas os registros e o conteúdo ficam guardados nos EUA por 30 dias.</li>
 </ul></li>
 <li><strong>Google, no seu aparelho:</strong> a busca de endereços usa o serviço de geocodificação do Android, e a localização vem do provedor de localização do Google Play Services. Os dois rodam no aparelho e podem consultar servidores do Google conforme a política do Google. Não enviamos seus dados ao Google pelo nosso servidor.</li>
 <li><strong>Mapas:</strong> se o contato tocar em "Abrir no mapa" na página do alerta, o navegador dele abre o Google Maps (ou, pelo link secundário, o OpenStreetMap) com as coordenadas.</li>
@@ -112,8 +111,9 @@
 <tr><td>Bloqueio de novo convite a quem recusou ou saiu</td><td>Só uma assinatura (HMAC) do e-mail, por conta, por <strong>180 dias</strong></td></tr>
 <tr><td>Contagem de convites, de alertas de teste e de criação de contas (antiabuso)</td><td>Só assinaturas e horários, <strong>48 horas</strong></td></tr>
 <tr><td>Registro de acessos da conta</td><td><strong>180 dias</strong>, ou até a exclusão da conta, o que vier primeiro</td></tr>
-<tr><td>Registros de aplicação do servidor (sem IP)</td><td>[PRAZO, proposto 30 dias]</td></tr>
-<tr><td>Registros do provedor de hospedagem (com IP)</td><td>[PRAZO CONFIGURADO]</td></tr>
+<tr><td>Registros de aplicação do servidor (sem IP)</td><td>Até <strong>30 dias</strong></td></tr>
+<tr><td>Registros da Cloudflare (com IP)</td><td>Prazo definido pela Cloudflare</td></tr>
+<tr><td>Cópia dos e-mails enviados, no Resend</td><td><strong>30 dias</strong></td></tr>
 <tr><td>Cópias de segurança (backups) do banco</td><td>No máximo <strong>30 dias</strong>. Um dado apagado pode continuar numa cópia até ela expirar</td></tr>
 </table></div>
 <p><strong>Registros de acesso (Marco Civil, art. 15)</strong>: provedores de aplicação constituídos como pessoa jurídica que exercem a atividade com fins econômicos devem guardar registros de acesso (data, hora e IP) por 6 meses. <strong>Hoje o Volto Bem não guarda IP por 6 meses.</strong> Antes da publicação, o controlador deve decidir com o jurídico se a obrigação se aplica e, se for o caso, configurar esse registro em ambiente separado e de acesso restrito, e atualizar esta seção com o texto: "Registros de acesso (data, hora e IP): 6 meses, sob sigilo, mesmo após a exclusão da conta."</p>
@@ -127,13 +127,9 @@
 <li>Ao <strong>entrar em outra conta que já existe</strong> a partir de uma conta sem e-mail, a conta sem e-mail é apagada, depois de uma confirmação que lista o que será perdido. As contas não são juntadas.</li>
 </ul>
 <p>A exclusão <strong>apaga de forma definitiva</strong> a conta, os aparelhos, os contatos, as rotinas, as sessões com localização, destino e observações, o registro de acessos e os links enviados aos contatos. Na exclusão com código, sessões abertas são encerradas, e os contatos que já tinham recebido um alerta recebem um aviso genérico de "encerrado", sem detalhes. Continuam existindo só: e-mails já entregues nas caixas dos contatos, as assinaturas antiabuso de §7 (até 48 horas, sem vínculo com a conta), as cópias de segurança (até 30 dias) e o que a lei nos obrigar a guardar.</p>
-<p><strong>Se você é contato de confiança de alguém:</strong> pode sair a qualquer momento pelo link "sair" do e-mail. Seu nome e e-mail são apagados em 30 dias. Você também pode pedir a exclusão pelo e-mail do encarregado.</p>
+<p><strong>Se você é contato de confiança de alguém:</strong> pode sair a qualquer momento pelo link "sair" do e-mail. Seu nome e e-mail são apagados em 30 dias. Você também pode pedir a exclusão pelo e-mail de contato do item 1.</p>
 <h2>9. Transferência internacional</h2>
-<p>[Escolher um texto conforme a hospedagem contratada:]</p>
-<ul>
-<li>[Se servidor, banco <strong>e</strong> e-mail estiverem no Brasil:] Seus dados são armazenados e tratados no Brasil.</li>
-<li>[Se algum operador estiver fora do Brasil ou for empresa estrangeira:] Alguns dados podem ser tratados em [PAÍS(ES)] por [OPERADOR(ES)], com as garantias do art. 33 da LGPD e da Resolução CD/ANPD nº 19/2024 ([MECANISMO, ex.: cláusulas-padrão contratuais da ANPD]).</li>
-</ul>
+<p>O servidor e o banco de dados ficam no Brasil. A Cloudflare e o Resend são empresas dos Estados Unidos: os e-mails enviados e os dados técnicos das conexões são tratados também fora do Brasil. [MECANISMO do art. 33 da LGPD e da Resolução CD/ANPD nº 19/2024: a definir na revisão jurídica.]</p>
 <h2>10. Segurança</h2>
 <p>Usamos:</p>
 <ul>
